@@ -10,7 +10,7 @@ The engine (`source.py`, readable; `main.py` is the kit-compressed entrypoint) u
 
 ## Tuning
 
-Self-play (16-game matches, 8,000-node budget) picked the final settings: king 175 beat king 130 by +112 Elo and king 250 by +137 Elo; tempo +6 was kept (+22 Elo); late-move reductions were dropped (0 Elo). Practice trials of the finished engine on the house ladder: trial-0 Elo 1149, trial-1 Elo 1110, trial-2 Elo 1212 (mean 1157). A re-run of trial-0 against the exact submitted entrypoint scored Elo 1156 in 24 games (6 won, 15 drawn, 3 lost), with the slowest single move at 549 ms against the 10 s limit.
+Self-play (16-game matches, 8,000-node budget) picked the final settings: king 175 beat king 130 by +112 Elo and king 250 by +137 Elo; tempo +6 was kept (+22 Elo); late-move reductions were dropped (0 Elo). Practice trials of the finished engine on the house ladder: trial-0 Elo 1149, trial-1 Elo 1110, trial-2 Elo 1212 (mean 1157). Trial-0 re-runs of the submitted entrypoint: Elo 1156 in 24 games (6 won, 15 drawn, 3 lost) before the readability reformat, Elo 1133 in 24 games (2 won, 16 drawn, 6 lost) after it — within the ~±100 Elo trial-to-trial noise of the re-drawn house seed; the reformatted source was verified move-for-move identical to the original on 330 random positions (move generation and evaluation on 300, full move choice on 30).
 
 ## Run it
 
