@@ -8,6 +8,10 @@ A 4 KB Python checkers engine: alpha-beta search with a transposition table, kil
 
 The engine (`source.py`, readable; `main.py` is the kit-compressed entrypoint) uses 64-bit bitboards with precomputed step/jump tables, negamax alpha-beta with a transposition table, killer moves and a history table for ordering, capture-only quiescence, and iterative deepening with a per-iteration node budget (10,000 nodes per depth; an iteration that runs past it is dropped whole). The evaluation is black-perspective: man 100 / king 175, man advancement and centre files, king centre-weighted, +6 tempo for the side to move. It is fully deterministic — node counts only, no wall clock, no unseeded random. Tuned by self-play and practice trials on the house ladder (mean ~1157 Elo over three seeds).
 
+## Tuning
+
+Self-play (16-game matches, 8,000-node budget) picked the final settings: king 175 beat king 130 by +112 Elo and king 250 by +137 Elo; tempo +6 was kept (+22 Elo); late-move reductions were dropped (0 Elo). Practice trials of the finished engine on the house ladder: trial-0 Elo 1149, trial-1 Elo 1110, trial-2 Elo 1212 (mean 1157). A re-run of trial-0 against the exact submitted entrypoint scored Elo 1156 in 24 games (6 won, 15 drawn, 3 lost), with the slowest single move at 549 ms against the 10 s limit.
+
 ## Run it
 
 ```sh
